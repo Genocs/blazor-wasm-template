@@ -124,13 +124,13 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public static string Preference = "clientPreference";
 
-    public async Task<IPreference> GetPreferenceAsync()
+    public async Task<IPreference> GetPreferenceAsync(CancellationToken cancellationToken = default)
     {
-        return await _localStorageService.GetItemAsync<ClientPreference>(Preference) ?? new ClientPreference();
+        return await _localStorageService.GetItemAsync<ClientPreference>(Preference, cancellationToken) ?? new ClientPreference();
     }
 
-    public async Task SetPreferenceAsync(IPreference preference)
+    public async Task SetPreferenceAsync(IPreference preference, CancellationToken cancellationToken = default)
     {
-        await _localStorageService.SetItemAsync(Preference, preference as ClientPreference);
+        await _localStorageService.SetItemAsync(Preference, preference as ClientPreference, cancellationToken);
     }
 }

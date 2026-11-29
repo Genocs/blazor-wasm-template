@@ -31,10 +31,10 @@ public partial class BaseLayout
         });
     }
 
-    private async Task ThemePreferenceChangedAsync(ClientPreference themePreference, CancellationToken cancellationToken)
+    private async Task ThemePreferenceChangedAsync(ClientPreference themePreference)
     {
         SetCurrentTheme(themePreference);
-        await ClientPreferences.SetPreferenceAsync(themePreference, cancellationToken);
+        await ClientPreferences.SetPreferenceAsync(themePreference);
     }
 
     private void SetCurrentTheme(ClientPreference themePreference)

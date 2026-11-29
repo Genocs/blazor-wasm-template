@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <PackageType>Template</PackageType>
     <PackageVersion>3.0.0</PackageVersion>
     <PackageId>Genocs.BlazorWasm.Template</PackageId>

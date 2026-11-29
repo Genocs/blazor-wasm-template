@@ -1,6 +1,8 @@
 # .NET and NuGet upgrade action plan
 
-This document records the current version inventory, the risks of aligning the template with .NET 10, and a staged upgrade sequence. It does not change project files, Dockerfiles, or workflows. Apply those edits only when the upgrade is explicitly requested.
+Applied on the local branch. SDK pin is `10.0.404` with `rollForward: latestFeature`. Microsoft packages that were on `9.0.10` are on `10.0.15`. NSwag uses `NSwagExe_Net100`. Docker and both CI trees use .NET 10. The template pack TFM is `net10.0`. Package version `3.0.0` is unchanged. MudBlazor stays on `8.15.0` and MediatR stays on `15.0.0`. MSAL login after publish was not smoke-tested.
+
+This document records the version inventory at the time the plan was written., the risks of aligning the template with .NET 10, and a staged upgrade sequence. It does not change project files, Dockerfiles, or workflows. Apply those edits only when the upgrade is explicitly requested.
 
 ## Current state
 
