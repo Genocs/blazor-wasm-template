@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <RootNamespace>Genocs.BlazorWasm.Template.Host</RootNamespace>
         <AssemblyName>Genocs.BlazorWasm.Template.Host</AssemblyName>
         <UserSecretsId>Genocs</UserSecretsId>
@@ -11,10 +11,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.10" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="9.0.10" />
-        <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.10" />
-        <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.15" />
+        <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
     </ItemGroup>
 
     <ItemGroup>

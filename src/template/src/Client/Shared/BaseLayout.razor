@@ -9,7 +9,7 @@
         <NotAuthorized>
             <MudAppBar Elevation="0" Style="background:#6e6e6e00!important">
                 <ThemeDrawer @bind-ThemeDrawerOpen="_themeDrawerOpen" ThemePreference="_themePreference"
-                    ThemePreferenceChanged="ThemePreferenceChanged" />
+                    ThemePreferenceChanged="ThemePreferenceChangedAsync" />
                 <ThemeButton OnClick="@(() => _themeDrawerOpen = true)" />
             </MudAppBar>
             <MudContainer MaxWidth="MaxWidth.Small" Class="d-flex align-center" Style="height: 100vh;">
@@ -22,7 +22,7 @@
             <NotificationConnection>
                 <MudLayout>
                     <ThemeDrawer @bind-ThemeDrawerOpen="_themeDrawerOpen" ThemePreference="_themePreference"
-                        ThemePreferenceChanged="ThemePreferenceChanged" />
+                        ThemePreferenceChanged="ThemePreferenceChangedAsync" />
                     <ThemeButton OnClick="@(() => _themeDrawerOpen = true)" />
                     <MainLayout>
                         @Body

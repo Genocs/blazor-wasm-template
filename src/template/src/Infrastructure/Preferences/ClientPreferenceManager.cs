@@ -8,18 +8,17 @@ public class ClientPreferenceManager : IClientPreferenceManager
 {
     private readonly ILocalStorageService _localStorageService;
 
-    public ClientPreferenceManager(
-        ILocalStorageService localStorageService)
+    public ClientPreferenceManager(ILocalStorageService localStorageService)
     {
         _localStorageService = localStorageService;
     }
 
     public async Task<bool> ToggleDarkModeAsync()
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             preference.IsDarkMode = !preference.IsDarkMode;
-            await SetPreference(preference);
+            await SetPreferenceAsync(preference);
             return !preference.IsDarkMode;
         }
 
@@ -28,10 +27,10 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public async Task<bool> ToggleDrawerAsync()
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             preference.IsDrawerOpen = !preference.IsDrawerOpen;
-            await SetPreference(preference);
+            await SetPreferenceAsync(preference);
             return preference.IsDrawerOpen;
         }
 
@@ -40,10 +39,10 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public async Task<bool> ToggleLayoutDirectionAsync()
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             preference.IsRTL = !preference.IsRTL;
-            await SetPreference(preference);
+            await SetPreferenceAsync(preference);
             return preference.IsRTL;
         }
 
@@ -52,7 +51,7 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public async Task<bool> ChangeLanguageAsync(string languageCode)
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             var language = Array.Find(LocalizationConstants.SupportedLanguages, a => a.Code == languageCode);
             if (language?.Code is not null)
@@ -66,7 +65,7 @@ public class ClientPreferenceManager : IClientPreferenceManager
                 preference.IsRTL = false;
             }
 
-            await SetPreference(preference);
+            await SetPreferenceAsync(preference);
             return true;
         }
 
@@ -75,7 +74,7 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public async Task<MudTheme> GetCurrentThemeAsync()
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             if (preference.IsDarkMode) return new DarkTheme();
         }
@@ -85,7 +84,7 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public async Task<string> GetPrimaryColorAsync()
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             string colorCode = preference.PrimaryColor;
             if (Regex.Match(colorCode, "^#(?:[0-9a-fA-F]{3,4}){1,2}$").Success)
@@ -95,7 +94,7 @@ public class ClientPreferenceManager : IClientPreferenceManager
             else
             {
                 preference.PrimaryColor = CustomColors.Light.Primary;
-                await SetPreference(preference);
+                await SetPreferenceAsync(preference);
                 return preference.PrimaryColor;
             }
         }
@@ -105,7 +104,7 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public async Task<bool> IsRTL()
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             return preference.IsRTL;
         }
@@ -115,7 +114,7 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public async Task<bool> IsDrawerOpen()
     {
-        if (await GetPreference() is ClientPreference preference)
+        if (await GetPreferenceAsync() is ClientPreference preference)
         {
             return preference.IsDrawerOpen;
         }
@@ -125,12 +124,12 @@ public class ClientPreferenceManager : IClientPreferenceManager
 
     public static string Preference = "clientPreference";
 
-    public async Task<IPreference> GetPreference()
+    public async Task<IPreference> GetPreferenceAsync()
     {
         return await _localStorageService.GetItemAsync<ClientPreference>(Preference) ?? new ClientPreference();
     }
 
-    public async Task SetPreference(IPreference preference)
+    public async Task SetPreferenceAsync(IPreference preference)
     {
         await _localStorageService.SetItemAsync(Preference, preference as ClientPreference);
     }

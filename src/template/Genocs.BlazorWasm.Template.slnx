@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/_Solution Items/">
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Dockerfile" />
+    <File Path="dotnet.ruleset" />
+    <File Path="global.json" />
+    <File Path="scripts/nswag-regen.ps1" />
+    <File Path="scripts/pull-shared-from-webapi.ps1" />
+    <File Path="stylecop.json" />
+  </Folder>
+  <Project Path="src/Client/Client.csproj" />
+  <Project Path="src/Host/Host.csproj" />
+  <Project Path="src/Infrastructure/Infrastructure.csproj" />
+  <Project Path="src/Shared/Shared.csproj" />
+</Solution>

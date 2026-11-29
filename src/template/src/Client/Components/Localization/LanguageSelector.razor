@@ -22,7 +22,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var currentPreference = await ClientPreferences.GetPreference() as ClientPreference;
+        var currentPreference = await ClientPreferences.GetPreferenceAsync() as ClientPreference;
         if (currentPreference != null)
         {
             CurrentLanguage = currentPreference.LanguageCode;

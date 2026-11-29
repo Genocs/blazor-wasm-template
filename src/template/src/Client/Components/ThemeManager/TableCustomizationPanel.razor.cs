@@ -25,7 +25,7 @@ public partial class TableCustomizationPanel
 
     protected override async Task OnInitializedAsync()
     {
-        if (await ClientPreferences.GetPreference() is ClientPreference clientPreference)
+        if (await ClientPreferences.GetPreferenceAsync() is ClientPreference clientPreference)
         {
             _tablePreference = clientPreference.TablePreference;
         }

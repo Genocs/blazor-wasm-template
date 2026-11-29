@@ -64,7 +64,19 @@ public static class Startup
         {
             if (@interface.IsAssignableFrom(type.Service))
             {
-                services.AddTransient(type.Service, type.Implementation);
+                if (typeof(IApiService).IsAssignableFrom(type.Service))
+                {
+                    services.AddTransient(type.Service, serviceProvider =>
+                    {
+                        var apiService = (IApiService)ActivatorUtilities.CreateInstance(serviceProvider, type.Implementation);
+                        apiService.ReadResponseAsString = true;
+                        return apiService;
+                    });
+                }
+                else
+                {
+                    services.AddTransient(type.Service, type.Implementation);
+                }
             }
         }
 

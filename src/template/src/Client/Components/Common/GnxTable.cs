@@ -16,7 +16,7 @@ public class GnxTable<T> : MudTable<T>
 
     protected override async Task OnInitializedAsync()
     {
-        if (await ClientPreferences.GetPreference() is ClientPreference clientPreference)
+        if (await ClientPreferences.GetPreferenceAsync() is ClientPreference clientPreference)
         {
             SetTablePreference(clientPreference.TablePreference);
         }

@@ -21,7 +21,7 @@ var storageService = host.Services.GetRequiredService<IClientPreferenceManager>(
 if (storageService != null)
 {
     CultureInfo culture;
-    if (await storageService.GetPreference() is ClientPreference preference)
+    if (await storageService.GetPreferenceAsync() is ClientPreference preference)
         culture = new CultureInfo(preference.LanguageCode);
     else
         culture = new CultureInfo(LocalizationConstants.SupportedLanguages.FirstOrDefault()?.Code ?? "en-US");

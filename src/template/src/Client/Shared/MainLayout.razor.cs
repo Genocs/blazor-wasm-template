@@ -18,7 +18,7 @@ public partial class MainLayout
 
     protected override async Task OnInitializedAsync()
     {
-        if (await ClientPreferences.GetPreference() is ClientPreference preference)
+        if (await ClientPreferences.GetPreferenceAsync() is ClientPreference preference)
         {
             _rightToLeft = preference.IsRTL;
             _drawerOpen = preference.IsDrawerOpen;

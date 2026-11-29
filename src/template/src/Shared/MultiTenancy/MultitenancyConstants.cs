@@ -12,7 +12,7 @@ public class MultitenancyConstants
     /// <summary>
     /// Default password for all users created by the system.
     /// </summary>
-    public const string DefaultPassword = "123Pa$$word!";
+    public const string DefaultPassword = "SuperSecretPassword123!";
 
     /// <summary>
     /// Default tenant name used if no tenant is specified.

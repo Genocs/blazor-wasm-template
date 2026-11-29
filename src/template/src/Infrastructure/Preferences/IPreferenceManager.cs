@@ -2,9 +2,9 @@
 
 public interface IPreferenceManager : IAppService
 {
-    Task SetPreference(IPreference preference);
+    Task SetPreferenceAsync(IPreference preference, CancellationToken cancellationToken = default);
 
-    Task<IPreference> GetPreference();
+    Task<IPreference> GetPreferenceAsync(CancellationToken cancellationToken = default);
 
     Task<bool> ChangeLanguageAsync(string languageCode);
 }

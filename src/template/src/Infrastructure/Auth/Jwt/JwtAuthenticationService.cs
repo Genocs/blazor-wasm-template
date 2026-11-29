@@ -26,7 +26,7 @@ public class JwtAuthenticationService : AuthenticationStateProvider, IAuthentica
 
     public override async Task<AuthenticationState> GetAuthenticationStateAsync()
     {
-        string cachedToken = await GetCachedAuthTokenAsync();
+        string? cachedToken = await GetCachedAuthTokenAsync();
         if (string.IsNullOrWhiteSpace(cachedToken))
         {
             return new AuthenticationState(new ClaimsPrincipal(new ClaimsIdentity()));
@@ -164,14 +164,14 @@ public class JwtAuthenticationService : AuthenticationStateProvider, IAuthentica
         await _localStorage.RemoveItemAsync(StorageConstants.Local.Permissions);
     }
 
-    private ValueTask<string> GetCachedAuthTokenAsync()
-        => _localStorage.GetItemAsync<string>(StorageConstants.Local.AuthToken);
+    private ValueTask<string?> GetCachedAuthTokenAsync()
+        => _localStorage.GetItemAsync<string?>(StorageConstants.Local.AuthToken);
 
-    private ValueTask<string> GetCachedRefreshTokenAsync()
-        => _localStorage.GetItemAsync<string>(StorageConstants.Local.RefreshToken);
+    private ValueTask<string?> GetCachedRefreshTokenAsync()
+        => _localStorage.GetItemAsync<string?>(StorageConstants.Local.RefreshToken);
 
-    private ValueTask<ICollection<string>> GetCachedPermissionsAsync()
-        => _localStorage.GetItemAsync<ICollection<string>>(StorageConstants.Local.Permissions);
+    private ValueTask<ICollection<string?>?> GetCachedPermissionsAsync()
+        => _localStorage.GetItemAsync<ICollection<string?>?>(StorageConstants.Local.Permissions);
 
     private IEnumerable<Claim> GetClaimsFromJwt(string jwt)
     {
@@ -213,7 +213,7 @@ public class JwtAuthenticationService : AuthenticationStateProvider, IAuthentica
         return claims;
     }
 
-    private byte[] ParseBase64WithoutPadding(string payload)
+    private static byte[] ParseBase64WithoutPadding(string payload)
     {
         payload = payload.Trim().Replace('-', '+').Replace('_', '/');
         string base64 = payload.PadRight(payload.Length + ((4 - (payload.Length % 4)) % 4), '=');

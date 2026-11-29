@@ -13,7 +13,7 @@ public partial class BaseLayout
 
     protected override async Task OnInitializedAsync()
     {
-        _themePreference = await ClientPreferences.GetPreference() as ClientPreference;
+        _themePreference = await ClientPreferences.GetPreferenceAsync() as ClientPreference;
         if (_themePreference == null) _themePreference = new ClientPreference();
         SetCurrentTheme(_themePreference);
 
@@ -23,7 +23,7 @@ public partial class BaseLayout
             config.Icon = Icons.Custom.Brands.GitHub;
             config.Action = "Star us on GitHub!";
             config.ActionColor = Color.Primary;
-            config.OnClick = snackbar =>
+            config.OnClick = _ =>
             {
                 Navigation.NavigateTo("https://github.com/Genocs/blazor-template");
                 return Task.CompletedTask;
@@ -31,10 +31,10 @@ public partial class BaseLayout
         });
     }
 
-    private async Task ThemePreferenceChanged(ClientPreference themePreference)
+    private async Task ThemePreferenceChangedAsync(ClientPreference themePreference, CancellationToken cancellationToken)
     {
         SetCurrentTheme(themePreference);
-        await ClientPreferences.SetPreference(themePreference);
+        await ClientPreferences.SetPreferenceAsync(themePreference, cancellationToken);
     }
 
     private void SetCurrentTheme(ClientPreference themePreference)
