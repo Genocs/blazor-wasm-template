@@ -1,0 +1,37 @@
+services:
+  host-service:
+    image: genocs/host-service:${IMAGE_VERSION}
+    hostname: host-service
+    container_name: host-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT}
+      - consul__url=${CONSUL_URL}
+      - consul__address=host
+      - consul__port=8080
+      - fabio__url=${FABIO_URL}
+      - logger__seq__enabled=true
+      - logger__seq__url=${SEQ_URL}
+      - logger__seq__apiKey=${SEQ_APIKEY}
+      - logger__httpPayload__enabled=true
+      - logger__httpPayload__captureRequestBody=true
+      - telemetry__exporter__enabled=true
+      - telemetry__exporter__otlpEndpoint=${OTLP_URL}
+
+    ports:
+      - 5200:8080
+    networks:
+      - genocs
+    # network_mode: bridge
+    volumes:
+      - host-service:/root/.aspnet/DataProtection-Keys
+
+
+networks:
+  genocs:
+    name: genocs-network
+    external: true
+    driver: bridge
+
+volumes:
+  host-service:
+    driver: local

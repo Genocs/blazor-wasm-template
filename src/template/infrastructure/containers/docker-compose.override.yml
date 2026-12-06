@@ -1,0 +1,5 @@
+services:
+  host-service:
+    build:
+      context: ../../
+      dockerfile: ./src/Host/Dockerfile
