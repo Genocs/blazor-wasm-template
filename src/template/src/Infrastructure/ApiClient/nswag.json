@@ -4,7 +4,7 @@
   "documentGenerator": {
     "fromDocument": {
       "json": "",
-      "url": "http://localhost:5500/swagger/v1/swagger.json",
+      "url": "http://localhost:5100/swagger/v1/swagger.json",
       "output": null,
       "newLineBehavior": "Auto"
     }

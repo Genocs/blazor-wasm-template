@@ -123,8 +123,11 @@
   <data name="E-mail" xml:space="preserve">
     <value>E-Mail</value>
   </data>
-  <data name="Password" xml:space="preserve">
+  <data name="I agree to the terms and privacy" xml:space="preserve">
     <value>Accetto i termini e la privacy</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
   </data>
   <data name="Phone Number" xml:space="preserve">
     <value>Telefono</value>

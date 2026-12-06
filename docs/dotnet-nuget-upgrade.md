@@ -1,6 +1,6 @@
 # .NET and NuGet upgrade action plan
 
-Applied on the local branch. SDK pin is `10.0.404` with `rollForward: latestFeature`. Microsoft packages that were on `9.0.10` are on `10.0.15`. NSwag uses `NSwagExe_Net100`. Docker and both CI trees use .NET 10. The template pack TFM is `net10.0`. Package version `3.0.0` is unchanged. MudBlazor stays on `8.15.0` and MediatR stays on `15.0.0`. MSAL login after publish was not smoke-tested.
+Applied on the local branch. SDK pin is `10.0.404` with `rollForward: latestFeature`. Microsoft packages that were on `9.0.10` are on `10.0.15`. NSwag uses `NSwagExe_Net100`. Docker and both CI trees use .NET 10. The template pack TFM is `net10.0`. Package version `5.0.0` is unchanged. MudBlazor is upgraded from `8.15.0` to `9.14.0`; MediatR stays on `15.0.0`. MSAL login after publish was not smoke-tested.
 
 This document records the version inventory at the time the plan was written., the risks of aligning the template with .NET 10, and a staged upgrade sequence. It does not change project files, Dockerfiles, or workflows. Apply those edits only when the upgrade is explicitly requested.
 
@@ -13,14 +13,6 @@ App projects already declare `net10.0`:
 - [src/template/src/Infrastructure/Infrastructure.csproj](../src/template/src/Infrastructure/Infrastructure.csproj)
 - [src/template/src/Shared/Shared.csproj](../src/template/src/Shared/Shared.csproj)
 
-Everything that runs and ships the template is still on .NET 9:
-
-- [src/template/global.json](../src/template/global.json) pins SDK `9.0.10` (`rollForward: latestMajor`, `allowPrerelease: true`).
-- [src/template/src/Host/Dockerfile](../src/template/src/Host/Dockerfile) uses `aspnet:9.0` and `sdk:9.0`.
-- GitHub Actions and Azure Pipelines (repo root and `src/template`) set `dotnet-version` / SDK `9.0.x`.
-- [src/Package.Template.csproj](../src/Package.Template.csproj) targets `net9.0`, package version `3.0.0`, and release notes say “Updated to .NET 9”.
-- [src/README_NUGET.md](../src/README_NUGET.md) and [CHANGELOG.md](../CHANGELOG.md) still document .NET 9.
-
 ### Package split
 
 ASP.NET / Blazor / SignalR / Localization are on `10.0.15`:
@@ -32,18 +24,11 @@ ASP.NET / Blazor / SignalR / Localization are on `10.0.15`:
 - `Microsoft.AspNetCore.SignalR.Client` (`10.0.15`)
 - `Microsoft.Extensions.Localization` (`10.0.15`)
 
-Still on `9.0.10`:
-
-- `Microsoft.Authentication.WebAssembly.Msal`
-- `Microsoft.Extensions.Caching.Memory`
-- `Microsoft.Extensions.Http` (Client and Infrastructure)
-- `Microsoft.AspNetCore.WebUtilities`
-
 Third-party and analyzers:
 
 | Package | Version | Where |
 | --- | --- | --- |
-| MudBlazor | 8.15.0 | Client, Infrastructure |
+| MudBlazor | 9.14.0 | Client, Infrastructure |
 | MediatR | 15.0.0 | Infrastructure |
 | MediatR.Courier | 7.0.1 | Infrastructure |
 | Mapster | 10.0.14 | Client |
@@ -78,7 +63,7 @@ Client.csproj already roots `Microsoft.Authentication.WebAssembly.Msal` because 
 
 ### MudBlazor
 
-Stay on the latest 8.x patch unless a deliberate major bump is chosen. A MudBlazor 9 upgrade is a UI breaking change (components, theming, dialogs) and should not ride along with the framework alignment.
+MudBlazor is deliberately upgraded to 9.14.0. Review and resolve any v9 migration analyzer diagnostics when building the template; major-version UI changes may affect components, theming, and dialogs.
 
 ### MediatR 15
 
@@ -100,7 +85,7 @@ Root `.github` / `.azure` and the copies under `src/template` must stay in sync.
 
 1. Record latest stable versions with `dotnet list src/template package --outdated` (and NuGet for packages that are current but on the wrong major).
 2. Install and pin the .NET 10 SDK in `global.json`. Update Dockerfile base images to `10.0`. Update `setup-dotnet` and Azure Pipelines SDK version in both workflow trees.
-3. Align Microsoft.* packages to one `10.0.*` version. Bump patch-level third-party packages that restore cleanly (Mapster, Newtonsoft.Json, Blazored.LocalStorage, Containers.Tools.Targets, NSwag.MSBuild). Leave MudBlazor on the latest 8.x and MediatR on 15.x unless restore forces otherwise.
+3. Align Microsoft.* packages to one `10.0.*` version. Bump patch-level third-party packages that restore cleanly (Mapster, Newtonsoft.Json, Blazored.LocalStorage, Containers.Tools.Targets, NSwag.MSBuild). MudBlazor is upgraded to 9.14.0; leave MediatR on 15.x unless restore forces otherwise.
 4. Fix the NSwag MSBuild property. Do not regenerate the client unless the NSwag target is run on purpose.
 5. Set the template pack TFM to `net10.0`. Update README_NUGET prerequisite text and CHANGELOG as documentation of the alignment. Do not bump the NuGet package version unless a release is requested.
 6. Verify with `dotnet restore` and `dotnet build` on `src/template`, `dotnet pack` of `src/Package.Template.csproj`, and a published WASM smoke check of MSAL login if that package moved.

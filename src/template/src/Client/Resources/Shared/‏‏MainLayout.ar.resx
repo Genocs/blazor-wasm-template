@@ -150,8 +150,8 @@
   <data name="Quick-Start Guide" xml:space="preserve">
     <value>دليل البدء السريع</value>
   </data>
-  <data name="Refreshed Token." xml:space="preserve">
-    <value>Rرمز محدث.</value>
+  <data name="Refreshed Token" xml:space="preserve">
+    <value>Rرمز محدث</value>
   </data>
   <data name="Resources" xml:space="preserve">
     <value>الموارد</value>
@@ -174,7 +174,7 @@
   <data name="You are logged out because the user with your Token has been deleted." xml:space="preserve">
     <value>لقد تم تسجيل خروجك لأنه تم حذف المستخدم الذي يحمل الرمز المميز الخاص بك.</value>
   </data>
-  <data name="You are Logged Out." xml:space="preserve">
-    <value>لقد قمت بتسجيل الخروج. </value>
+  <data name="You are Logged Out" xml:space="preserve">
+    <value>لقد قمت بتسجيل الخروج </value>
   </data>
 </root>

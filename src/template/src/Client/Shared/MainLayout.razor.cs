@@ -43,7 +43,7 @@ public partial class MainLayout
         _drawerOpen = await ClientPreferences.ToggleDrawerAsync();
     }
 
-    private void Logout()
+    private async Task Logout()
     {
         var parameters = new DialogParameters
             {
@@ -53,7 +53,7 @@ public partial class MainLayout
             };
 
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true };
-        DialogService.Show<Genocs.Template.Client.Shared.Dialogs.Logout>(L["Logout"], parameters, options);
+        await DialogService.ShowAsync<Genocs.Template.Client.Shared.Dialogs.Logout>(L["Logout"], parameters, options);
     }
 
     private void Profile()

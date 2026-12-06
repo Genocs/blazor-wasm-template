@@ -150,8 +150,8 @@
   <data name="Quick-Start Guide" xml:space="preserve">
     <value>Краткое руководство пользователя</value>
   </data>
-  <data name="Refreshed Token." xml:space="preserve">
-    <value>Токен обновлён.</value>
+  <data name="Refreshed Token" xml:space="preserve">
+    <value>Токен обновлён</value>
   </data>
   <data name="Resources" xml:space="preserve">
     <value>Ресурсы</value>
@@ -174,7 +174,7 @@
   <data name="You are logged out because the user with your Token has been deleted." xml:space="preserve">
     <value>Вы вышли из системы, потому что пользователь с вашим токеном был удален.</value>
   </data>
-  <data name="You are Logged Out." xml:space="preserve">
-    <value>Вы вышли из системы.</value>
+  <data name="You are Logged Out" xml:space="preserve">
+    <value>Вы вышли из системы</value>
   </data>
 </root>

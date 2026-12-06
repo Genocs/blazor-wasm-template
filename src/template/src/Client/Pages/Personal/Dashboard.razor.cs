@@ -25,7 +25,7 @@ public partial class Dashboard
     private ICourier Courier { get; set; } = default!;
 
     private readonly string[] _dataEnterBarChartXAxisLabels = DateTimeFormatInfo.CurrentInfo.AbbreviatedMonthNames;
-    private readonly List<MudBlazor.ChartSeries> _dataEnterBarChartSeries = new();
+    private readonly List<MudBlazor.ChartSeries<double>> _dataEnterBarChartSeries = new();
     private bool _loaded;
 
     protected override async Task OnInitializedAsync()
@@ -56,7 +56,7 @@ public partial class Dashboard
             {
                 _dataEnterBarChartSeries
                     .RemoveAll(x => x.Name.Equals(item.Name, StringComparison.OrdinalIgnoreCase));
-                _dataEnterBarChartSeries.Add(new MudBlazor.ChartSeries { Name = item.Name, Data = item.Data?.ToArray() });
+                _dataEnterBarChartSeries.Add(new MudBlazor.ChartSeries<double> { Name = item.Name, Data = item.Data?.ToArray() });
             }
         }
     }

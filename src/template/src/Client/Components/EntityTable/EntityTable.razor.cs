@@ -286,7 +286,7 @@ public partial class EntityTable<TEntity, TId, TRequest>
         parameters.Add(nameof(AddEditModal<TRequest>.Title), title);
         parameters.Add(nameof(AddEditModal<TRequest>.SuccessMessage), successMessage);
 
-        var dialog = DialogService.ShowModal<AddEditModal<TRequest>>(parameters);
+        var dialog = await DialogService.ShowModalAsync<AddEditModal<TRequest>>(parameters);
 
         Context.SetAddEditModalRef(dialog);
 
@@ -309,7 +309,7 @@ public partial class EntityTable<TEntity, TId, TRequest>
             { nameof(DeleteConfirmation.ContentText), string.Format(deleteContent, Context.EntityName, id) }
         };
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true, BackdropClick = true };
-        var dialog = DialogService.Show<DeleteConfirmation>(L["Delete"], parameters, options);
+        var dialog = await DialogService.ShowAsync<DeleteConfirmation>(L["Delete"], parameters, options);
         var result = await dialog.Result;
         if (!result.Canceled)
         {

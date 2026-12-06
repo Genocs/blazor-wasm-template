@@ -150,7 +150,7 @@
   <data name="Quick-Start Guide" xml:space="preserve">
     <value>Guide de démarrage rapide</value>
   </data>
-  <data name="Refreshed Token." xml:space="preserve">
+  <data name="Refreshed Token" xml:space="preserve">
     <value>Jeton raffraîchi</value>
   </data>
   <data name="Resources" xml:space="preserve">
@@ -174,7 +174,7 @@
   <data name="You are logged out because the user with your Token has been deleted." xml:space="preserve">
     <value>Vous avez été déconnecté car l'utilisateur lié au jeton a été supprimé.</value>
   </data>
-  <data name="You are Logged Out." xml:space="preserve">
-    <value>Vous êtes déconnecté.</value>
+  <data name="You are Logged Out" xml:space="preserve">
+    <value>Vous êtes déconnecté</value>
   </data>
 </root>

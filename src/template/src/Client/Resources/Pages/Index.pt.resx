@@ -129,6 +129,9 @@
   <data name="Component Library" xml:space="preserve">
     <value>Biblioteca de componentes</value>
   </data>
+  <data name="Getting Started" xml:space="preserve">
+    <value>Introdução</value>
+  </data>
   <data name="In case you are stuck anywhere or have any queries regarding this implementation, I have compiled a Quick Start Guide for you reference." xml:space="preserve">
     <value>Caso você esteja preso em algum lugar ou tenha alguma dúvida sobre essa implementação, compilei um Guia de início rápido para sua referência.</value>
   </data>

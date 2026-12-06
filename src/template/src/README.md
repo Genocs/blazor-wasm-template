@@ -17,7 +17,7 @@
 [license-url]: https://github.com/Genocs/blazor-wasm-template/blob/main/LICENSE
 [build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml/badge.svg?branch=main
 [build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
-[package-shield]: https://img.shields.io/badge/nuget-v.3.0.0-blue?&label=latests&logo=nuget
+[package-shield]: https://img.shields.io/badge/nuget-v.5.0.0-blue?&label=latests&logo=nuget
 [package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
 [downloads-shield]: https://img.shields.io/nuget/dt/Genocs.BlazorWasm.Template.svg?color=2da44e&label=downloads&logo=nuget
 [downloads-url]: https://www.nuget.org/packages/Genocs.BlazorWasm.Template
@@ -173,10 +173,10 @@ dotnet run --project ./src/Host
 
 ``` bash
 # Build webapi
-docker build -t genocs/genocs.bazorwasm.template-portal:3.0.0 -t genocs/genocs.bazorwasm.template-portal:latest -f ./dockerfile .
+docker build -t genocs/genocs.bazorwasm.template-portal:5.0.0 -t genocs/genocs.bazorwasm.template-portal:latest -f ./dockerfile .
 
 # Push on Dockerhub
-docker push genocs/genocs.bazorwasm.template-portal:3.0.0
+docker push genocs/genocs.bazorwasm.template-portal:5.0.0
 docker push genocs/genocs.bazorwasm.template-portal:latest
 ```
 ---
@@ -200,7 +200,6 @@ docker compose -f ./docker-compose.yml --env-file ./local.env --project-name gen
 docker builder prune
 ```
 
-
 ### Deploy in a cloud instance
 
 You can deploy Demo Application with one click in Heroku, Microsoft Azure, or Google Cloud Platform: 
@@ -208,10 +207,6 @@ You can deploy Demo Application with one click in Heroku, Microsoft Azure, or Go
 [<img src="https://www.herokucdn.com/deploy/button.svg" height="30px">](https://heroku.com/deploy?template=https://github.com/heartexlabs/label-studio/tree/heroku-persistent-pg)
 [<img src="https://aka.ms/deploytoazurebutton" height="30px">](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fheartexlabs%2Flabel-studio%2Fmaster%2Fazuredeploy.json)
 [<img src="https://deploy.cloud.run/button.svg" height="30px">](https://deploy.cloud.run)
-
-## License
-
-This project is licensed with the [MIT license](LICENSE).
 
 ## Changelogs
 
@@ -237,22 +232,8 @@ Here are a few ways by which you can support.
 
 [![buy-me-a-coffee](https://raw.githubusercontent.com/Genocs/blazor-template/main/assets/buy-me-a-coffee.png "buy-me-a-coffee")](https://www.buymeacoffee.com/genocs)
 
-## Code Contributors
-
-This project exists thanks to all the people who contribute. [Submit your PR and join the team!](CONTRIBUTING.md)
-
-[![genocs contributors](https://contrib.rocks/image?repo=Genocs/blazor-template "genocs contributors")](https://github.com/genocs/blazor-template/graphs/contributors)
-
 ## Financial Contributors
 
 Become a financial contributor and help me sustain the project. [Support the Project!](https://opencollective.com/genocs/contribute)
 
 <a href="https://opencollective.com/genocs"><img src="https://opencollective.com/genocs/individuals.svg?width=890"></a>
-
-
-## Acknowledgements
-- [devmentors](https://github.com/devmentors)
-- [abp](https://github.com/abpframework)
-
-
-- simple changes

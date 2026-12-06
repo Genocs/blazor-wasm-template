@@ -150,8 +150,8 @@
   <data name="Quick-Start Guide" xml:space="preserve">
     <value>Guida rapida</value>
   </data>
-  <data name="Refreshed Token." xml:space="preserve">
-    <value>Refreshed Token.</value>
+  <data name="Refreshed Token" xml:space="preserve">
+    <value>Token aggiornato</value>
   </data>
   <data name="Resources" xml:space="preserve">
     <value>Risorse</value>
@@ -163,9 +163,9 @@
     <value>Attiva la modalità scura</value>
   </data>
   <data name="Toggle right-to-left/left-to-right" xml:space="preserve">
-    <value>Toggle right-to-left/left-to-right</value>
+    <value>Cambia da destra a sinistra/sinistra a destra</value>
   </data>
-  <data name="Welcome" xml:space="preserve">
+  <data name="Welcome {0}" xml:space="preserve">
     <value>Benvenuto {0}</value>
   </data>
   <data name="You are logged out because the Permissions of one of your Roles have been updated." xml:space="preserve">
@@ -174,7 +174,7 @@
   <data name="You are logged out because the user with your Token has been deleted." xml:space="preserve">
     <value>You are logged out because the user with your Token has been deleted.</value>
   </data>
-  <data name="You are Logged Out." xml:space="preserve">
-    <value>You are Logged Out.</value>
+  <data name="You are Logged Out" xml:space="preserve">
+    <value>You are Logged Out</value>
   </data>
 </root>

@@ -7,7 +7,7 @@
     "WebAssembly",
     "WASM"
   ],
-  "name": "Genocs: Blazor WebAssembly Template",  
+  "name": "Genocs: Blazor WebAssembly Template",
   "identity": "Genocs.BlazorWasm.Template",
   "description": "Genocs Blazor WebAssembly Template with MudBlazor built for Genocs Microservice Template.",
   "groupIdentity": "Genocs.BlazorWasm.Template",
@@ -16,7 +16,7 @@
     "type": "solution",
     "language": "C#"
   },
-  "sourceName": "Genocs.BlazorWasm.Template", // Will replace the string 'Genocs.BlazorWasm.Template' with the value provided via -n.
+  "sourceName": "Genocs.BlazorWasm.Template",
   "preferNameDirectory": true,
   "sources": [
     {

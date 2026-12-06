@@ -147,8 +147,8 @@
   <data name="Quick-Start Guide" xml:space="preserve">
     <value>Guía de Inicio Rápido</value>
   </data>
-  <data name="Refreshed Token." xml:space="preserve">
-    <value>Token refrescado.</value>
+  <data name="Refreshed Token" xml:space="preserve">
+    <value>Token refrescado</value>
   </data>
   <data name="Resources" xml:space="preserve">
     <value>Recursos</value>
@@ -171,7 +171,7 @@
   <data name="You are logged out because the user with your Token has been deleted." xml:space="preserve">
     <value>Ha cerrado sesión porque el usuario asociado a su Token ha sido borrado.</value>
   </data>
-  <data name="You are Logged Out." xml:space="preserve">
-    <value>Ha cerrado sesión.</value>
+  <data name="You are Logged Out" xml:space="preserve">
+    <value>Ha cerrado sesión</value>
   </data>
 </root>

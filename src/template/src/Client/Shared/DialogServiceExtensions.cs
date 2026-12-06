@@ -5,15 +5,11 @@ namespace Genocs.BlazorWasm.Template.Client.Shared;
 
 public static class DialogServiceExtensions
 {
-    public static Task<DialogResult> ShowModalAsync<TDialog>(this IDialogService dialogService, DialogParameters parameters)
-        where TDialog : ComponentBase =>
-        dialogService.ShowModal<TDialog>(parameters).Result;
-
-    public static IDialogReference ShowModal<TDialog>(this IDialogService dialogService, DialogParameters parameters)
+    public static Task<IDialogReference> ShowModalAsync<TDialog>(this IDialogService dialogService, DialogParameters parameters)
         where TDialog : ComponentBase
     {
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Medium, FullWidth = true, BackdropClick = true };
 
-        return dialogService.Show<TDialog>(string.Empty, parameters, options);
+        return dialogService.ShowAsync<TDialog>(string.Empty, parameters, options);
     }
 }

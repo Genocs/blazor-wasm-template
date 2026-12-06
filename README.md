@@ -18,7 +18,7 @@
 [license-url]: https://github.com/Genocs/blazor-wasm-template/blob/main/LICENSE
 [build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml/badge.svg?branch=main
 [build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
-[package-shield]: https://img.shields.io/badge/nuget-v.3.0.0-blue?&label=latests&logo=nuget
+[package-shield]: https://img.shields.io/badge/nuget-v.5.0.0-blue?&label=latests&logo=nuget
 [package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
 [downloads-shield]: https://img.shields.io/nuget/dt/Genocs.BlazorWasm.Template.svg?color=2da44e&label=downloads&logo=nuget
 [downloads-url]: https://www.nuget.org/packages/Genocs.BlazorWasm.Template
@@ -48,7 +48,7 @@
   </a>
   <h3 align="center">Blazor WebAssembly Template</h3>
   <p align="center">
-    Open Source Solution Template for <a href="https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor">Blazor</a> <a href="https://webassembly.org/">WebAssembly</a> 3.0 built with <a href="https://mudblazor.com/">MudBlazor v8.0.0</a> Components
+    Open Source Solution Template for <a href="https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor">Blazor</a> <a href="https://webassembly.org/">WebAssembly</a> 3.0 built with <a href="https://mudblazor.com/">MudBlazor v9.14.0</a> Components
     <br />
     <a href="https://genocs-blog.netlify.app/blazor-wasm-template/general/getting-started/"><strong>Read the Documentation »</strong></a>
     <br />
@@ -63,8 +63,8 @@
 
 # Genocs .NET Blazor WebAssembly Template
 
-The template can be used with the `genocs cli`, `dotnet new` command or with the `Visual Studio 2022`, `Visual Studio Code` IDEs.
-Built with .NET9 and MudBlazor Component Library. Incorporates the most essential packages your projects will ever need. Follows Clean Architecture Principles.
+The template can be used with the `genocs cli`, `dotnet new` command or with the `Visual Studio 2026`, `Visual Studio Code` IDEs.
+Built with .NET10 and MudBlazor Component Library. Incorporates the most essential packages your projects will ever need. Follows Clean Architecture Principles.
 
 ## ✨ Features
 
@@ -86,7 +86,7 @@ Built with .NET9 and MudBlazor Component Library. Incorporates the most essentia
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (latest version)
 - **IDE** (choose one):
-  - [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) (recommended)
+  - [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) (recommended)
   - [Visual Studio Code](https://code.visualstudio.com/) with C# extension
   - [JetBrains Rider](https://www.jetbrains.com/rider/)
 - **Optional for development**:
@@ -102,14 +102,13 @@ Built with .NET9 and MudBlazor Component Library. Incorporates the most essentia
 dotnet new install Genocs.BlazorWasm.Template
 
 # Or install a specific version
-dotnet new install Genocs.BlazorWasm.Template::3.0.0
+dotnet new install Genocs.BlazorWasm.Template@5.0.0
 
 # View all available options
 dotnet new gnx-blazorwasm --help
 
 # Example with custom options
-dotnet new gnx-blazorwasm \
-  --name "CompanyName.ServiceName" \
+dotnet new gnx-blazorwasm --name <CompanyName.ProjectName.ServiceName>
 ```
 
 ## 🏗️ Architecture Overview
@@ -141,21 +140,21 @@ dotnet new --install Genocs.BlazorWasm.Template
 or, if you want to use a specific version of the template, use
 
 ```bash
-dotnet new --install Genocs.BlazorWasm.Template::3.0.0
+dotnet new --install Genocs.BlazorWasm.Template@5.0.0
 ```
 
 This would install the `Genocs Blazor WebAssembly Template` globally on your machine.
 
-Do note that, at the time of writing this documentation, the latest available version is **3.0.0** which is also one of the first stable release version of the package. It is highly likely that there is already a newer version available when you are reading this.
+Do note that, at the time of writing this documentation, the latest available version is **5.0.0** which is also one of the first stable release version of the package. It is highly likely that there is already a newer version available when you are reading this.
 
 > _To get the latest version of the package, visit [nuget.org](https://www.nuget.org/packages/Genocs.BlazorWasm.Template/)_
 
-**Genocs.BlazorWasm.Template::3.0.0 is compatible only with Genocs.Microservice.Template::3.0.0 and above.**
+**Genocs.BlazorWasm.Template@5.0.0 is compatible only with Genocs.Microservice.Template@5.0.0 and above.**
 
 Get the .NET WebApi Microservice Template by running the following command
 
 ```
-dotnet new --install Genocs.Microservice.Template::3.0.0
+dotnet new --install Genocs.Microservice.Template@5.0.0
 ```
 
 For more details on getting started, [read the documentation](https://genocs-blog.netlify.app/blazor-wasm-template/general/overview/)
@@ -184,16 +183,16 @@ git clone https://github.com/Genocs/blazor-wasm-template
 cd blazor-wasm-template
 
 # To pack and install the template
-dotnet pack ./src/Package.Template.csproj -p:PackageVersion=3.0.0 --configuration Release --output ./out
+dotnet pack ./src/Package.Template.csproj -p:PackageVersion=5.0.0 --configuration Release --output ./out
 
-dotnet new install ./out/Genocs.BlazorWasm.Template.3.0.0.nupkg
+dotnet new install ./out/Genocs.BlazorWasm.Template.5.0.0.nupkg
 dotnet new gnx-blazorwasm --help
 
 # To uninstall the template
 dotnet new uninstall Genocs.BlazorWasm.Template
 
 # Example of creating a new project with full functionality
-dotnet new gnx-blazorwasm --name {CompanyName.ServiceName}
+dotnet new gnx-blazorwasm --name <CompanyName.ProjectName.ServiceName>
 ```
 
 ### Miscellaneous
@@ -212,10 +211,10 @@ dotnet new list
 
 ``` bash
 # Build webapi
-docker build -t genocs/genocs.bazorwasm.template-portal:3.0.0 -t genocs/genocs.bazorwasm.template-portal:latest -f ./src/Host/Dockerfile .
+docker build -t genocs/genocs.bazorwasm.template-portal:5.0.0 -t genocs/genocs.bazorwasm.template-portal:latest -f ./src/Host/Dockerfile .
 
 # Push on Dockerhub
-docker push genocs/genocs.bazorwasm.template-portal:3.0.0
+docker push genocs/genocs.bazorwasm.template-portal:5.0.0
 docker push genocs/genocs.bazorwasm.template-portal:latest
 ```
 ## 💬 Community & Support
@@ -250,10 +249,6 @@ Please check the [documentation](https://learn.microsoft.com/en-us/visualstudio/
 
 View Complete [Changelogs](https://github.com/Genocs/blazor-wasm-template/blob/main/CHANGELOG.md).
 
-## License
-
-This project is licensed with the [MIT license](LICENSE).
-
 ## Community
 
 - Discord [@genocs](https://discord.com/invite/fWwArnkV)
@@ -272,12 +267,6 @@ Here are a few ways by which you can support.
 - ☕ If you want to support this project in the long run, consider [buying me a coffee](https://www.buymeacoffee.com/genocs)!
 
 [![buy-me-a-coffee](https://raw.githubusercontent.com/Genocs/microservice-template/main/assets/buy-me-a-coffee.png "buy me a coffee")](https://www.buymeacoffee.com/genocs)
-
-## Code Contributors
-
-This project exists thanks to all the people who contribute. [Submit your PR and join the team!](CONTRIBUTING.md)
-
-[![genocs contributors](https://contrib.rocks/image?repo=Genocs/microservice-template "genocs contributors")](https://github.com/Genocs/microservice-template/graphs/contributors)
 
 ## Financial Contributors
 

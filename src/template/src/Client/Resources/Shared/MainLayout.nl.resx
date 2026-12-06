@@ -150,8 +150,8 @@
   <data name="Quick-Start Guide" xml:space="preserve">
     <value>Snelstartgids</value>
   </data>
-  <data name="Refreshed Token." xml:space="preserve">
-    <value>Vernieuwd Token.</value>
+  <data name="Refreshed Token" xml:space="preserve">
+    <value>Vernieuwd Token</value>
   </data>
   <data name="Resources" xml:space="preserve">
     <value>Bronnen</value>
@@ -174,7 +174,7 @@
   <data name="You are logged out because the user with your Token has been deleted." xml:space="preserve">
     <value>U bent uitgelogd omdat de gebruiker met uw Token is verwijderd.</value>
   </data>
-  <data name="You are Logged Out." xml:space="preserve">
-    <value>U bent uitgelogd.</value>
+  <data name="You are Logged Out" xml:space="preserve">
+    <value>U bent uitgelogd</value>
   </data>
 </root>
