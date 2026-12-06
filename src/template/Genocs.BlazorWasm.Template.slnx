@@ -12,6 +12,10 @@
     <File Path="scripts/pull-shared-from-webapi.ps1" />
     <File Path="stylecop.json" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UnitTests/UnitTests.csproj" />
+  </Folder>
+
   <Project Path="src/Client/Client.csproj" />
   <Project Path="src/Host/Host.csproj" />
   <Project Path="src/Infrastructure/Infrastructure.csproj" />

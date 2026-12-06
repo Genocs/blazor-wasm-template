@@ -16,10 +16,10 @@
 
 [license-shield]: https://img.shields.io/github/license/Genocs/blazor-wasm-template?color=2da44e&style=flat-square
 [license-url]: https://github.com/Genocs/blazor-wasm-template/blob/main/LICENSE
-[build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml/badge.svg?branch=main
-[build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
+[build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml/badge.svg?branch=main
+[build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml
 [package-shield]: https://img.shields.io/badge/nuget-v.5.0.0-blue?&label=latests&logo=nuget
-[package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
+[package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml
 [downloads-shield]: https://img.shields.io/nuget/dt/Genocs.BlazorWasm.Template.svg?color=2da44e&label=downloads&logo=nuget
 [downloads-url]: https://www.nuget.org/packages/Genocs.BlazorWasm.Template
 [contributors-shield]: https://img.shields.io/github/contributors/Genocs/blazor-wasm-template.svg?style=flat-square
@@ -48,9 +48,9 @@
   </a>
   <h3 align="center">Blazor WebAssembly Template</h3>
   <p align="center">
-    Open Source Solution Template for <a href="https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor">Blazor</a> <a href="https://webassembly.org/">WebAssembly</a> 3.0 built with <a href="https://mudblazor.com/">MudBlazor v9.14.0</a> Components
+    Open Source Solution Template for <a href="https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor">Blazor</a> <a href="https://webassembly.org/">WebAssembly</a> built with <a href="https://mudblazor.com/">MudBlazor v9.14.0</a> Components
     <br />
-    <a href="https://genocs-blog.netlify.app/blazor-wasm-template/general/getting-started/"><strong>Read the Documentation »</strong></a>
+    <a href="https://genocs-blog.netlify.app/templating/blazor-template/getting-started/"><strong>Read the Documentation »</strong></a>
     <br />
     <br />
     <a href="https://github.com/Genocs/blazor-wasm-template/issues">Report Bug</a>
@@ -91,7 +91,6 @@ Built with .NET10 and MudBlazor Component Library. Incorporates the most essenti
   - [JetBrains Rider](https://www.jetbrains.com/rider/)
 - **Optional for development**:
   - [Docker Desktop](https://www.docker.com/products/docker-desktop) for containerization
-  - MongoDB, SQL Server
 
 ## 🚀 Quick Start
 
@@ -129,6 +128,11 @@ src/
 >
 > - Find Genocs's .NET Web API template here - [microservice-template](https://github.com/Genocs/microservice-template)
 
+## Prerequisites
+
+- Make sure you have the [Genocs Backend](https://github.com/Genocs/microservice-template) API Running.
+- Once Genocs's .NET Web API is up and running, run the Blazor WebAssembly Project to consume it's services.
+
 ## Getting Started
 
 Open up your Command Prompt / Powershell and run the following command to install the solution template.
@@ -137,17 +141,7 @@ Open up your Command Prompt / Powershell and run the following command to instal
 dotnet new --install Genocs.BlazorWasm.Template
 ```
 
-or, if you want to use a specific version of the template, use
-
-```bash
-dotnet new --install Genocs.BlazorWasm.Template@5.0.0
-```
-
 This would install the `Genocs Blazor WebAssembly Template` globally on your machine.
-
-Do note that, at the time of writing this documentation, the latest available version is **5.0.0** which is also one of the first stable release version of the package. It is highly likely that there is already a newer version available when you are reading this.
-
-> _To get the latest version of the package, visit [nuget.org](https://www.nuget.org/packages/Genocs.BlazorWasm.Template/)_
 
 **Genocs.BlazorWasm.Template@5.0.0 is compatible only with Genocs.Microservice.Template@5.0.0 and above.**
 
@@ -207,16 +201,6 @@ dotnet new -u
 dotnet new list
 ```
 
-### How to build Docker image
-
-``` bash
-# Build webapi
-docker build -t genocs/genocs.bazorwasm.template-portal:5.0.0 -t genocs/genocs.bazorwasm.template-portal:latest -f ./src/Host/Dockerfile .
-
-# Push on Dockerhub
-docker push genocs/genocs.bazorwasm.template-portal:5.0.0
-docker push genocs/genocs.bazorwasm.template-portal:latest
-```
 ## 💬 Community & Support
 
 ### Get Help

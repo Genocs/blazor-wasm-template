@@ -15,10 +15,10 @@
 
 [license-shield]: https://img.shields.io/github/license/Genocs/blazor-wasm-template?color=2da44e&style=flat-square
 [license-url]: https://github.com/Genocs/blazor-wasm-template/blob/main/LICENSE
-[build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml/badge.svg?branch=main
-[build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
+[build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml/badge.svg?branch=main
+[build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml
 [package-shield]: https://img.shields.io/badge/nuget-v.5.0.0-blue?&label=latests&logo=nuget
-[package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
+[package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml
 [downloads-shield]: https://img.shields.io/nuget/dt/Genocs.BlazorWasm.Template.svg?color=2da44e&label=downloads&logo=nuget
 [downloads-url]: https://www.nuget.org/packages/Genocs.BlazorWasm.Template
 [contributors-shield]: https://img.shields.io/github/contributors/Genocs/blazor-wasm-template.svg?style=flat-square
@@ -99,13 +99,16 @@ The template generates a solution with the following structure:
 
 ```pl
 src/
-├── Client/ # Acceptance Tests
-├── Host/ # Use cases and application services
-├── Infrastructure/ # Data access and external services
-└── Shared/ # API contracts and events
+├── Client/ # Blazor WebAssembly Client Application
+├── Host/ # ASP.NET Core Host Project
+├── Infrastructure/ # Infrastructure layer (Auth, API Client, Notifications, Preferences, Themes)
+└── Shared/ # Shared contracts, events, and domain models
 ```
 
-> Note that this is a frontend/client application only! The backend for this application is available in a seperate repository. 
+> Note that this is a frontend/client application only!
+>
+> The backend for this application is available in a separate repository.
+>
 > - Find Genocs's .NET Web API template here - [microservice-template](https://github.com/Genocs/microservice-template)
 
 ## Prerequisites
@@ -132,7 +135,6 @@ dotnet new --install Genocs.Microservice.Template@5.0.0
 ```
 
 For more details on getting started, [read the documentation](https://genocs-blog.netlify.app/blazor-wasm-template/general/overview/)
-
 
 ## Links & Documentations
 
@@ -188,13 +190,11 @@ Please check the [documentation](https://learn.microsoft.com/en-us/visualstudio/
 
 View Complete [Changelogs](https://github.com/Genocs/blazor-wasm-template/blob/main/CHANGELOG.md).
 
-
 ## Community
 
 - Discord [@genocs](https://discord.com/invite/fWwArnkV)
 - Facebook Page [@genocs](https://facebook.com/Genocs)
 - Youtube Channel [@genocs](https://youtube.com/c/genocs)
-
 
 ## Support
 
@@ -206,7 +206,6 @@ Here are a few ways by which you can support.
 - 🥇 Recommend this project to your colleagues.
 - 🦸 Do consider endorsing me on LinkedIn for ASP.NET Core - [Connect via LinkedIn](https://www.linkedin.com/in/giovanni-emanuele-nocco-b31a5169/)
 - ☕ If you want to support this project in the long run, consider [buying me a coffee](https://www.buymeacoffee.com/genocs)!
-
 
 [![buy-me-a-coffee](https://raw.githubusercontent.com/Genocs/microservice-template/main/assets/buy-me-a-coffee.png "buy me a coffee")](https://www.buymeacoffee.com/genocs)
 

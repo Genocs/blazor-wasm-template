@@ -15,10 +15,10 @@
 
 [license-shield]: https://img.shields.io/github/license/Genocs/blazor-wasm-template?color=2da44e&style=flat-square
 [license-url]: https://github.com/Genocs/blazor-wasm-template/blob/main/LICENSE
-[build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml/badge.svg?branch=main
-[build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
+[build-shield]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml/badge.svg?branch=main
+[build-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml
 [package-shield]: https://img.shields.io/badge/nuget-v.5.0.0-blue?&label=latests&logo=nuget
-[package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build_and_test.yml
+[package-url]: https://github.com/Genocs/blazor-wasm-template/actions/workflows/build-and-test.yml
 [downloads-shield]: https://img.shields.io/nuget/dt/Genocs.BlazorWasm.Template.svg?color=2da44e&label=downloads&logo=nuget
 [downloads-url]: https://www.nuget.org/packages/Genocs.BlazorWasm.Template
 [contributors-shield]: https://img.shields.io/github/contributors/Genocs/blazor-wasm-template.svg?style=flat-square
